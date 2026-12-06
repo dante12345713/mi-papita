@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartita para ti Mi amor ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;1,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#f8e7b0;background:radial-gradient(circle at 50% 20%,#25345b,#080b18 70%);font-family:Lora,serif;overflow-x:hidden}main{min-height:100vh;display:grid;place-items:center;padding:35px 16px;position:relative}section{width:min(680px,100%);text-align:center;position:relative;z-index:2}h1{font:700 clamp(2rem,7vw,4rem) Cinzel;color:#e9bd55;text-shadow:0 0 18px #e9bd55;margin:0 0 8px}h2{font:600 1.1rem Cinzel;letter-spacing:2px}.card{margin:25px auto;padding:28px 24px;max-width:560px;background:linear-gradient(135deg,#f7e3ae,#c99d58);color:#301d20;border:5px solid #b98936;border-radius:5px;box-shadow:0 0 35px #e9bd5588;transform-style:preserve-3d;transition:.7s;cursor:pointer}.card.open{transform:rotateX(360deg)}.seal{font-size:3rem;margin:4px}.letter{display:none}.open .letter{display:block;animation:appear 1s}.letter p{font-size:1.08rem;line-height:1.75}.sig{font-style:italic;font-size:1.2rem}button{border:1px solid #e9bd55;background:#15182b;color:#f8e7b0;border-radius:30px;padding:13px 22px;font:600 1rem Cinzel;cursor:pointer;transition:.3s}button:hover{box-shadow:0 0 18px #e9bd55;transform:scale(1.05)}.spark{position:fixed;pointer-events:none;color:#ffd76a;animation:fly 1.5s forwards;font-size:22px}@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1}}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}.star{position:fixed;color:#ffe69a;animation:twinkle 2s infinite alternate;opacity:.7}@keyframes twinkle{to{opacity:.1;transform:scale(.4)}}@media(max-width:500px){.card{padding:22px 16px}.letter p{font-size:1rem}}
+</style>
+</head>
+<body>
+<main>
+<section>
+<h1>✨ Mucho éxito en el trabajo ✨</h1>
+<h2>Una pequeña carta mágica para Mi papita</h2>
+<div class="card" id="carta" title="Haz clic para abrir">
+  <div class="seal">🕯️</div>
+  <strong>MENSAJE ESPECIAL</strong>
+  <div class="letter">
+    <p>Mi amor:</p>
+    <p>Este lunes comienza una nueva aventura. Confía en todo lo que eres tu talento, tu corazón y esa luz especial que te hace capaz de lograr lo que te propongas.</p>
+    <p>Que cada desafío se convierta en una oportunidad, Yo estaré apoyándote y celebrando cada uno de tus logros te amo demasiado mi amor de verdad estoy muy orgulloso.</p>
+    <p>Espero que le guste mucho donde trabaje y yo siempre la estare esperando cuando termine su hr laboral, te voy a extrañar mucho mi amorsh, cuidate muak.</p>
+    <p>¡Te deseo muchísimo éxito en tu primer día de trabajo mi papita! 💘💘💘</p>
+    <p class="sig">Con todo mi amor,<br> tu esposo</p>
+  </div>
+</div>
+<button id="hechizo">✨ Apretar</button>
+<p id="sorpresa"></p>
+</section>
+</main>
+<script>
+const carta=document.querySelector('#carta'),btn=document.querySelector('#hechizo');
+carta.onclick=()=>carta.classList.toggle('open');
+btn.onclick=()=>{
+ document.querySelector('#sorpresa').textContent='Te amo mi amor te doy toda la suerte del mundo ✨';
+ for(let i=0;i<35;i++){let s=document.createElement('i');s.className='spark';s.textContent='✦';s.style.left='50%';s.style.top='65%';s.style.setProperty('--x',(Math.random()*300-150)+'px');s.style.setProperty('--y',(Math.random()*-300-40)+'px');document.body.append(s);setTimeout(()=>s.remove(),1500)}
+};
+for(let i=0;i<30;i++){let s=document.createElement('b');s.className='star';s.textContent='✦';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*2+'s';document.body.append(s)}
+</script>
+</body>
+</html>
